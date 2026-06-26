@@ -1,0 +1,90 @@
+<svg width="100%" viewBox="0 0 680 620" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>LLM Architecture Flow Diagram</title>
+  <desc>A flow diagram showing how text moves through a large language model: raw input text is tokenized into fragments, each converted to an embedding vector, then processed through stacked transformer layers containing multi-head attention and a feed-forward network, and finally decoded into an output prediction.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Styles -->
+  <style>
+    text { font-family: sans-serif; }
+    .label-step { font-size: 12px; fill: #888780; }
+    .box-title { font-size: 14px; font-weight: 500; }
+    .box-sub   { font-size: 12px; }
+    .arr { stroke: #888780; stroke-width: 1.5; fill: none; }
+
+    /* Node fills — light mode */
+    .n-gray   { fill: #F1EFE8; stroke: #5F5E5A; }
+    .n-teal   { fill: #E1F5EE; stroke: #0F6E56; }
+    .n-purple { fill: #EEEDFE; stroke: #534AB7; }
+    .n-amber  { fill: #FAEEDA; stroke: #854F0B; }
+    .n-coral  { fill: #FAECE7; stroke: #993C1D; }
+    .n-blue   { fill: #E6F1FB; stroke: #185FA5; }
+    .n-dashed { fill: none;    stroke: #B4B2A9; stroke-dasharray: 6 4; }
+
+    .t-gray   { fill: #444441; }
+    .t-teal   { fill: #085041; }
+    .t-purple { fill: #3C3489; }
+    .t-amber  { fill: #633806; }
+    .t-coral  { fill: #712B13; }
+    .t-blue   { fill: #0C447C; }
+    .t-muted  { fill: #5F5E5A; }
+    .t-dim    { fill: #888780; }
+  </style>
+
+  <!-- ① INPUT -->
+  <rect class="n-gray" x="200" y="28" width="280" height="52" rx="8" stroke-width="0.5"/>
+  <text class="box-title t-gray" x="340" y="50" text-anchor="middle" dominant-baseline="central">Raw text input</text>
+  <text class="box-sub t-muted"  x="340" y="68" text-anchor="middle" dominant-baseline="central">"The cat sat on the mat"</text>
+  <text class="label-step" x="508" y="56" dominant-baseline="central">① Input</text>
+
+  <line class="arr" x1="340" y1="80" x2="340" y2="110" marker-end="url(#arrow)"/>
+
+  <!-- ② TOKENIZATION -->
+  <rect class="n-teal" x="160" y="116" width="360" height="56" rx="8" stroke-width="0.5"/>
+  <text class="box-title t-teal" x="340" y="136" text-anchor="middle" dominant-baseline="central">Tokenization</text>
+  <text class="box-sub t-teal"   x="340" y="156" text-anchor="middle" dominant-baseline="central">"The" · "cat" · "sat" · "on" · "the" · "mat"</text>
+  <text class="label-step" x="548" y="144" dominant-baseline="central">② Tokenize</text>
+
+  <line class="arr" x1="340" y1="172" x2="340" y2="202" marker-end="url(#arrow)"/>
+
+  <!-- ③ EMBEDDING -->
+  <rect class="n-purple" x="160" y="208" width="360" height="56" rx="8" stroke-width="0.5"/>
+  <text class="box-title t-purple" x="340" y="228" text-anchor="middle" dominant-baseline="central">Embedding layer</text>
+  <text class="box-sub t-purple"   x="340" y="248" text-anchor="middle" dominant-baseline="central">Each token → high-dimensional number vector</text>
+  <text class="label-step" x="548" y="236" dominant-baseline="central">③ Embed</text>
+
+  <line class="arr" x1="340" y1="264" x2="340" y2="294" marker-end="url(#arrow)"/>
+
+  <!-- ④ TRANSFORMER BLOCK (dashed container) -->
+  <rect class="n-dashed" x="120" y="300" width="440" height="200" rx="14" stroke-width="0.5"/>
+  <text class="box-sub t-dim" x="340" y="320" text-anchor="middle" dominant-baseline="central">Transformer layers (repeated N times)</text>
+  <text class="label-step" x="548" y="400" dominant-baseline="central">④ Transform</text>
+
+  <!-- 4a Multi-head attention -->
+  <rect class="n-amber" x="148" y="330" width="184" height="60" rx="8" stroke-width="0.5"/>
+  <text class="box-title t-amber" x="240" y="352" text-anchor="middle" dominant-baseline="central">Multi-head attention</text>
+  <text class="box-sub t-amber"   x="240" y="372" text-anchor="middle" dominant-baseline="central">Tokens attend to each other</text>
+
+  <line class="arr" x1="332" y1="360" x2="368" y2="360" marker-end="url(#arrow)" stroke-width="1"/>
+
+  <!-- 4b Feed-forward -->
+  <rect class="n-coral" x="374" y="330" width="168" height="60" rx="8" stroke-width="0.5"/>
+  <text class="box-title t-coral" x="458" y="352" text-anchor="middle" dominant-baseline="central">Feed-forward net</text>
+  <text class="box-sub t-coral"   x="458" y="372" text-anchor="middle" dominant-baseline="central">Refine each token</text>
+
+  <!-- Loop label -->
+  <text class="box-sub t-dim" x="340" y="420" text-anchor="middle" dominant-baseline="central">↻ Output fed into the next layer</text>
+
+  <line class="arr" x1="340" y1="500" x2="340" y2="530" marker-end="url(#arrow)"/>
+
+  <!-- ⑤ OUTPUT -->
+  <rect class="n-blue" x="180" y="536" width="320" height="56" rx="8" stroke-width="0.5"/>
+  <text class="box-title t-blue" x="340" y="556" text-anchor="middle" dominant-baseline="central">Output prediction</text>
+  <text class="box-sub t-blue"   x="340" y="576" text-anchor="middle" dominant-baseline="central">Next-token probability → "tired"</text>
+  <text class="label-step" x="528" y="564" dominant-baseline="central">⑤ Predict</text>
+
+</svg>
